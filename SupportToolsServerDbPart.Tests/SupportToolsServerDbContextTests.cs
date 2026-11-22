@@ -442,6 +442,7 @@ public sealed class SupportToolsServerDbContextTests
         AssertText(server, nameof(Server.FilesUsersGroupName), true, Server.FilesUsersGroupNameMaxLength);
         AssertText(server, nameof(Server.ServerSideDownloadFolder), true, Server.ServerSideDownloadFolderMaxLength);
         AssertText(server, nameof(Server.ServerSideDeployFolder), true, Server.ServerSideDeployFolderMaxLength);
+        Assert.False(server.GetProperty(nameof(Server.IsDecommissioned)).IsNullable);
         Assert.Equal(
             [
                 (nameof(Server.RuntimeId), typeof(Runtime)), (nameof(Server.WebAgentId), typeof(ApiClient)),
@@ -458,7 +459,8 @@ public sealed class SupportToolsServerDbContextTests
         Assert.Equal(
             [
                 nameof(Server.FilesUserName), nameof(Server.FilesUsersGroupName), nameof(Server.Id),
-                nameof(Server.Name), nameof(Server.RuntimeId), nameof(Server.ServerSideDeployFolder),
+                nameof(Server.IsDecommissioned), nameof(Server.Name), nameof(Server.RuntimeId),
+                nameof(Server.ServerSideDeployFolder),
                 nameof(Server.ServerSideDownloadFolder), nameof(Server.Version), nameof(Server.WebAgentId),
                 nameof(Server.WebAgentInstallerId)
             ], server.GetProperties().Select(x => x.Name).Order(StringComparer.Ordinal));
