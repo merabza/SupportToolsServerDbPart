@@ -723,7 +723,8 @@ public sealed class SupportToolsServerDbContextTests
 
     //A child of the Project aggregate with references to three other aggregates: the server and the environment are
     //required, the web agent is optional, and all of them refuse to delete the record in use. The pair of the server
-    //and the environment appears once in its project. The paths are canonical paths, stored as they come
+    //and the environment appears once in its project. The paths are canonical paths and the HTML deploy folder a path
+    //on the target server, stored as they come
     [Fact]
     public void Model_MapsServerInfoToTheServerInfosTableAsAChildOfTheProject()
     {
@@ -746,14 +747,15 @@ public sealed class SupportToolsServerDbContextTests
         AssertText(serverInfo, nameof(ServerInfo.AppSettingsEncodedJsonFileName), true, ServerInfo.PathMaxLength);
         AssertText(serverInfo, nameof(ServerInfo.ServiceUserName), true, ServerInfo.ServiceUserNameMaxLength);
         AssertText(serverInfo, nameof(ServerInfo.SpaEnvMode), true, ServerInfo.SpaEnvModeMaxLength);
+        AssertText(serverInfo, nameof(ServerInfo.HtmlDeployFolder), true, ServerInfo.PathMaxLength);
         Assert.False(serverInfo.GetProperty(nameof(ServerInfo.ServerSidePort)).IsNullable);
         Assert.False(serverInfo.GetProperty(nameof(ServerInfo.OpenPort)).IsNullable);
         AssertUniqueChildIndex(serverInfo, nameof(ServerInfo.ServerId), nameof(ServerInfo.EnvironmentId));
         Assert.Equal(
             [
                 "ApiVersionId", "AppSettingsEncodedJsonFileName", "AppSettingsJsonSourceFileName", "EnvironmentId",
-                "Id", "OpenPort", "ProjectId", "ServerId", "ServerSidePort", "ServiceUserName", "SpaEnvMode",
-                "WebAgentForCheckId"
+                "HtmlDeployFolder", "Id", "OpenPort", "ProjectId", "ServerId", "ServerSidePort", "ServiceUserName",
+                "SpaEnvMode", "WebAgentForCheckId"
             ], serverInfo.GetProperties().Select(x => x.Name).Order(StringComparer.Ordinal));
     }
 
