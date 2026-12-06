@@ -30,8 +30,8 @@ public sealed class ServerConfiguration : IEntityTypeConfiguration<Server>
         //null-ს კონვერტერები არ ეხება: ვებაგენტის ან Runtime-ის გარეშე სვეტი NULL-ია
         builder.Property(x => x.WebAgentId)
             .HasConversion(apiClientId => apiClientId!.Value, guidValue => new ApiClientId(guidValue));
-        builder.Property(x => x.WebAgentInstallerId)
-            .HasConversion(apiClientId => apiClientId!.Value, guidValue => new ApiClientId(guidValue));
+        builder.Property(x => x.WebAgentInstallerId).HasConversion(apiClientId => apiClientId!.Value,
+            guidValue => new ApiClientId(guidValue));
         builder.Property(x => x.RuntimeId)
             .HasConversion(runtimeId => runtimeId!.Value, guidValue => new RuntimeId(guidValue));
 

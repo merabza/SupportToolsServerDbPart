@@ -34,14 +34,14 @@ public sealed class GlobalSettingsConfiguration : IEntityTypeConfiguration<Globa
         builder.Property(x => x.Version).IsConcurrencyToken().HasDefaultValue(EntityVersion.Initial);
 
         //null-ს კონვერტერები არ ეხება: მითითების გარეშე სვეტი NULL-ია
-        builder.Property(x => x.FileStorageForExchangeId)
-            .HasConversion(fileStorageId => fileStorageId!.Value, guidValue => new FileStorageId(guidValue));
-        builder.Property(x => x.SmartSchemaForExchangeId)
-            .HasConversion(smartSchemaId => smartSchemaId!.Value, guidValue => new SmartSchemaId(guidValue));
-        builder.Property(x => x.SmartSchemaForLocalId)
-            .HasConversion(smartSchemaId => smartSchemaId!.Value, guidValue => new SmartSchemaId(guidValue));
-        builder.Property(x => x.LocalPackageManagerWebApiClientId)
-            .HasConversion(apiClientId => apiClientId!.Value, guidValue => new ApiClientId(guidValue));
+        builder.Property(x => x.FileStorageForExchangeId).HasConversion(fileStorageId => fileStorageId!.Value,
+            guidValue => new FileStorageId(guidValue));
+        builder.Property(x => x.SmartSchemaForExchangeId).HasConversion(smartSchemaId => smartSchemaId!.Value,
+            guidValue => new SmartSchemaId(guidValue));
+        builder.Property(x => x.SmartSchemaForLocalId).HasConversion(smartSchemaId => smartSchemaId!.Value,
+            guidValue => new SmartSchemaId(guidValue));
+        builder.Property(x => x.LocalPackageManagerWebApiClientId).HasConversion(apiClientId => apiClientId!.Value,
+            guidValue => new ApiClientId(guidValue));
 
         //გამოყენებული ფაილსაცავის, ჭკვიანი სქემისა და ApiClient-ის წაშლა ბაზაშიც იკრძალება (README §4.2)
         builder.HasOne<FileStorage>().WithMany().HasForeignKey(x => x.FileStorageForExchangeId)
@@ -62,12 +62,12 @@ public sealed class GlobalSettingsConfiguration : IEntityTypeConfiguration<Globa
             exchange.Property(x => x.UploadTempExtension)
                 .HasMaxLength(DatabasesBackupFilesExchange.UploadTempExtensionMaxLength);
 
-            exchange.Property(x => x.ExchangeFileStorageId)
-                .HasConversion(fileStorageId => fileStorageId!.Value, guidValue => new FileStorageId(guidValue));
-            exchange.Property(x => x.ExchangeSmartSchemaId)
-                .HasConversion(smartSchemaId => smartSchemaId!.Value, guidValue => new SmartSchemaId(guidValue));
-            exchange.Property(x => x.LocalSmartSchemaId)
-                .HasConversion(smartSchemaId => smartSchemaId!.Value, guidValue => new SmartSchemaId(guidValue));
+            exchange.Property(x => x.ExchangeFileStorageId).HasConversion(fileStorageId => fileStorageId!.Value,
+                guidValue => new FileStorageId(guidValue));
+            exchange.Property(x => x.ExchangeSmartSchemaId).HasConversion(smartSchemaId => smartSchemaId!.Value,
+                guidValue => new SmartSchemaId(guidValue));
+            exchange.Property(x => x.LocalSmartSchemaId).HasConversion(smartSchemaId => smartSchemaId!.Value,
+                guidValue => new SmartSchemaId(guidValue));
 
             exchange.HasOne<FileStorage>().WithMany().HasForeignKey(x => x.ExchangeFileStorageId)
                 .OnDelete(DeleteBehavior.Restrict);

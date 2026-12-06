@@ -40,10 +40,10 @@ public sealed class ProjectCreatorSettingsConfiguration : IEntityTypeConfigurati
         builder.Property(x => x.DeveloperDbConnectionId).HasConversion(
             databaseServerConnectionId => databaseServerConnectionId!.Value,
             guidValue => new DatabaseServerConnectionId(guidValue));
-        builder.Property(x => x.DatabaseExchangeFileStorageId)
-            .HasConversion(fileStorageId => fileStorageId!.Value, guidValue => new FileStorageId(guidValue));
-        builder.Property(x => x.UseSmartSchemaId)
-            .HasConversion(smartSchemaId => smartSchemaId!.Value, guidValue => new SmartSchemaId(guidValue));
+        builder.Property(x => x.DatabaseExchangeFileStorageId).HasConversion(fileStorageId => fileStorageId!.Value,
+            guidValue => new FileStorageId(guidValue));
+        builder.Property(x => x.UseSmartSchemaId).HasConversion(smartSchemaId => smartSchemaId!.Value,
+            guidValue => new SmartSchemaId(guidValue));
 
         //გამოყენებული სერვერის, გარემოს, ბაზის კავშირის, ფაილსაცავისა და ჭკვიანი სქემის წაშლა ბაზაშიც იკრძალება
         //(README §4.2)

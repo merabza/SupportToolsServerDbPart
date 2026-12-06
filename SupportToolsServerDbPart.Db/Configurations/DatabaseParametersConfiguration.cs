@@ -25,17 +25,16 @@ public static class DatabaseParametersConfiguration
         parameters.Property(x => x.BackupNamePrefix).HasMaxLength(DatabaseParameters.BackupNamePrefixMaxLength);
         parameters.Property(x => x.DateMask).HasMaxLength(DatabaseParameters.DateMaskMaxLength);
         parameters.Property(x => x.BackupFileExtension).HasMaxLength(DatabaseParameters.BackupFileExtensionMaxLength);
-        parameters.Property(x => x.BackupNameMiddlePart)
-            .HasMaxLength(DatabaseParameters.BackupNameMiddlePartMaxLength);
+        parameters.Property(x => x.BackupNameMiddlePart).HasMaxLength(DatabaseParameters.BackupNameMiddlePartMaxLength);
         parameters.Property(x => x.BackupType).HasMaxLength(DatabaseParameters.BackupTypeMaxLength);
 
         //null-ს კონვერტერები არ ეხება: მითითების გარეშე სვეტი NULL-ია
         parameters.Property(x => x.DbConnectionId).HasConversion(connectionId => connectionId!.Value,
             guidValue => new DatabaseServerConnectionId(guidValue));
-        parameters.Property(x => x.SmartSchemaId)
-            .HasConversion(smartSchemaId => smartSchemaId!.Value, guidValue => new SmartSchemaId(guidValue));
-        parameters.Property(x => x.FileStorageId)
-            .HasConversion(fileStorageId => fileStorageId!.Value, guidValue => new FileStorageId(guidValue));
+        parameters.Property(x => x.SmartSchemaId).HasConversion(smartSchemaId => smartSchemaId!.Value,
+            guidValue => new SmartSchemaId(guidValue));
+        parameters.Property(x => x.FileStorageId).HasConversion(fileStorageId => fileStorageId!.Value,
+            guidValue => new FileStorageId(guidValue));
 
         //გამოყენებული ბაზის კავშირის, ჭკვიანი სქემისა და ფაილსაცავის წაშლა ბაზაშიც იკრძალება (README §4.2)
         parameters.HasOne<DatabaseServerConnection>().WithMany().HasForeignKey(x => x.DbConnectionId)
