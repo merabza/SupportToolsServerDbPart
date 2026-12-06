@@ -14,6 +14,7 @@ using SupportToolsServerCore.Domain.GitIgnoreFileTypes;
 using SupportToolsServerCore.Domain.GitRepoProjects;
 using SupportToolsServerCore.Domain.GitRepos;
 using SupportToolsServerCore.Domain.NpmPackages;
+using SupportToolsServerCore.Domain.ProjectModelTemplates;
 using SupportToolsServerCore.Domain.Projects;
 using SupportToolsServerCore.Domain.ProjectTemplates;
 using SupportToolsServerCore.Domain.ReactAppTemplates;
@@ -75,6 +76,8 @@ public sealed class SupportToolsServerDbContext : DbContext, ISupportToolsServer
 
     public DbSet<SmartSchema> SmartSchemas { get; set; }
     public DbSet<StoredFile> StoredFiles { get; set; }
+
+    public DbSet<ProjectModelTemplate> ProjectModelTemplates { get; set; }
     //public DbSet<ApiKeyByRemoteIpAddress> ApiKeysByRemoteIpAddresses => Set<ApiKeyByRemoteIpAddress>();
 
     //დომენის მოვლენები შენახვის შემდეგ იგზავნება, ანუ ჰენდლერები უკვე შენახულ მონაცემებს ეხებიან

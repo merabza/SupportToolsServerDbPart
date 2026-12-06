@@ -21,6 +21,7 @@ using SupportToolsServerCore.Domain.NpmPackages;
 using SupportToolsServerCore.Domain.Primitives;
 using SupportToolsServerCore.Domain.Projects;
 using SupportToolsServerCore.Domain.ProjectTemplates;
+using SupportToolsServerCore.Domain.ProjectModelTemplates;
 using SupportToolsServerCore.Domain.ReactAppTemplates;
 using SupportToolsServerCore.Domain.Runtimes;
 using SupportToolsServerCore.Domain.Servers;
@@ -154,6 +155,7 @@ public sealed class SupportToolsServerDbContextTests
         Assert.NotNull(context.Model.FindEntityType(typeof(ServerInfo)));
         Assert.NotNull(context.Model.FindEntityType(typeof(ServerInfoAllowedTool)));
         Assert.NotNull(context.Model.FindEntityType(typeof(StoredFile)));
+        Assert.NotNull(context.Model.FindEntityType(typeof(ProjectModelTemplate)));
         Assert.NotNull(context.Model.FindEntityType(typeof(GitRepoProject)));
         Assert.NotNull(context.Model.FindEntityType(typeof(GitRepoProjectDependency)));
         IEntityType gitRepo =Assert.IsType<IEntityType>(context.Model.FindEntityType(typeof(GitRepo)),
@@ -187,6 +189,7 @@ public sealed class SupportToolsServerDbContextTests
                 typeof(NpmPackage),
                 typeof(Project),
                 typeof(ProjectCreatorSettings),
+                typeof(ProjectModelTemplate),
                 typeof(ProjectTemplate),
                 typeof(ReactAppTemplate),
                 typeof(Runtime),
@@ -883,6 +886,27 @@ public sealed class SupportToolsServerDbContextTests
             routeClass.GetProperties().Select(x => x.Name).Order(StringComparer.Ordinal));
     }
 
+    //One JSON document per template, without references. The content is nvarchar(max): the validator, not the
+    //database, limits it
+    [Fact]
+    public void Model_MapsProjectModelTemplateToTheProjectModelTemplatesTable()
+    {
+        using var context = new SupportToolsServerDbContext(Options, _dispatcher.Object);
+
+        IEntityType projectModelTemplate = EntityTypeOf<ProjectModelTemplate>(context);
+
+        Assert.Equal("ProjectModelTemplates", projectModelTemplate.GetTableName());
+        AssertUniqueName(projectModelTemplate);
+        AssertText(projectModelTemplate, nameof(ProjectModelTemplate.Name), false, ProjectModelTemplate.NameMaxLength);
+        IProperty content = projectModelTemplate.GetProperty(nameof(ProjectModelTemplate.Content));
+        Assert.False(content.IsNullable);
+        Assert.Null(content.GetMaxLength());
+        Assert.Equal("nvarchar(max)", content.GetColumnType());
+        Assert.Empty(projectModelTemplate.GetForeignKeys());
+        Assert.Equal(["Content", "Id", "Name", "Version"],
+            projectModelTemplate.GetProperties().Select(x => x.Name).Order(StringComparer.Ordinal));
+    }
+
     //The path is the key of the file. The content is nvarchar(max): the validator, not the database, limits it
     [Fact]
     public void Model_MapsStoredFileToTheStoredFilesTable()
@@ -1005,6 +1029,7 @@ public sealed class SupportToolsServerDbContextTests
         Assert.NotNull(context.Runtimes);
         Assert.NotNull(context.NpmPackages);
         Assert.NotNull(context.ReactAppTemplates);
+        Assert.NotNull(context.ProjectModelTemplates);
         Assert.NotNull(context.DotnetTools);
         Assert.NotNull(context.SmartSchemas);
         Assert.NotNull(context.FileStorages);

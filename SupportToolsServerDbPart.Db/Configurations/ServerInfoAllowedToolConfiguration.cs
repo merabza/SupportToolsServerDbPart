@@ -24,7 +24,6 @@ public sealed class ServerInfoAllowedToolConfiguration : IEntityTypeConfiguratio
             .HasForeignKey(ServerInfoConfiguration.ServerInfoIdColumn).IsRequired().OnDelete(DeleteBehavior.Cascade);
 
         //ინსტრუმენტი ServerInfo-ში ერთხელ გვხვდება
-        builder.HasIndex(ServerInfoConfiguration.ServerInfoIdColumn, nameof(ServerInfoAllowedTool.ToolName))
-            .IsUnique();
+        builder.HasIndex(ServerInfoConfiguration.ServerInfoIdColumn, nameof(ServerInfoAllowedTool.ToolName)).IsUnique();
     }
 }

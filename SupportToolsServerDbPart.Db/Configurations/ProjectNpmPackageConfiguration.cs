@@ -18,8 +18,7 @@ public sealed class ProjectNpmPackageConfiguration : IEntityTypeConfiguration<Pr
             guidValue => new ProjectNpmPackageId(guidValue)).IsRequired();
 
         builder.Property(x => x.NpmPackageId)
-            .HasConversion(npmPackageId => npmPackageId.Value, guidValue => new NpmPackageId(guidValue))
-            .IsRequired();
+            .HasConversion(npmPackageId => npmPackageId.Value, guidValue => new NpmPackageId(guidValue)).IsRequired();
 
         //შვილები პროექტთან ერთად იშლება. კავშირი სავალდებულოა, ამიტომ განახლებისას ჩანაცვლებული შვილიც იშლება
         builder.HasOne<Project>().WithMany(x => x.NpmPackages).HasForeignKey(ProjectConfiguration.ProjectIdColumn)

@@ -57,7 +57,8 @@ public sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
 
         //null-ს კონვერტერი არ ეხება: შაბლონის გარეშე სვეტი NULL-ია
         builder.Property(x => x.EditorConfigFileTypeId).HasConversion(
-            editorConfigFileTypeId => editorConfigFileTypeId!.Value, guidValue => new EditorConfigFileTypeId(guidValue));
+            editorConfigFileTypeId => editorConfigFileTypeId!.Value,
+            guidValue => new EditorConfigFileTypeId(guidValue));
 
         //პროექტის მიერ გამოყენებული .editorconfig შაბლონის წაშლა ბაზაშიც იკრძალება (README §4.2)
         builder.HasOne<EditorConfigFileType>().WithMany().HasForeignKey(x => x.EditorConfigFileTypeId)
